@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merry Christmas 🎄</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{
+  height:100vh;
+  background:radial-gradient(circle at top,#0c2a4d,#000);
+  overflow:hidden;
+  color:#fff;
+  transition:background 2s ease;
+}
+
+/* MAGIC MODE */
+body.magic-on{
+  background:
+    radial-gradient(circle at 30% 30%, #1a2a6c, transparent 40%),
+    radial-gradient(circle at 70% 70%, #5f2c82, transparent 45%),
+    radial-gradient(circle at center, #000, #000);
+}
+
+/* LIGHT BORDER */
+.magic-border{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  border:6px solid;
+  border-image:linear-gradient(
+    90deg,red,orange,yellow,green,cyan,blue,violet,red
+  ) 1;
+  animation:hue 2s linear infinite;
+  display:none;
+  z-index:999;
+}
+@keyframes hue{to{filter:hue-rotate(360deg)}}
+
+/* CENTER */
+.center{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:12px;
+}
+
+/* START */
+#start{
+  position:absolute;
+  inset:0;
+  background:#000;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  z-index:10;
+}
+#start button{
+  padding:14px 30px;
+  font-size:18px;
+  border:none;
+  border-radius:30px;
+  background:gold;
+  color:#000;
+}
+
+/* COUNTDOWN */
+#count{
+  font-size:clamp(56px, 14vw, 90px);
+  color:gold;
+  text-shadow:0 0 18px gold;
+  animation:pulse 1s infinite;
+}
+@keyframes pulse{50%{transform:scale(1.12)}}
+
+/* VERY LIGHT SNOW */
+.snow{
+  position:absolute;
+  top:-10px;
+  width:4px;height:4px;
+  background:white;
+  border-radius:50%;
+  opacity:.45;
+  animation:fall linear infinite;
+}
+@keyframes fall{to{transform:translateY(110vh)}}
+
+/* TREE */
+#tree{
+  display:none;
+  font-size:clamp(110px, 30vw, 150px);
+  filter:drop-shadow(0 0 18px #00ff99);
+  animation:grow 1.6s ease forwards;
+}
+@keyframes grow{from{transform:scale(0)}to{transform:scale(1)}}
+
+/* TITLE */
+#title{
+  display:none;
+  font-size:clamp(20px, 6vw, 28px);
+  font-family:'Brush Script MT','Segoe Script',cursive;
+  color:#ffffff;
+  text-shadow:0 0 4px #fff;
+  margin-bottom:6px;
+}
+
+/* DECORATIVE LINES */
+.title-line{
+  width:200px;
+  height:2px;
+  margin:6px auto;
+  background:linear-gradient(90deg,transparent,#fff,transparent);
+  box-shadow:0 0 8px rgba(255,255,255,.6);
+}
+
+/* GIFT */
+#gift{
+  display:none;
+  font-size:clamp(70px, 22vw, 90px);
+  cursor:pointer;
+  animation:bounce 1.5s infinite;
+}
+@keyframes bounce{50%{transform:translateY(-12px)}}
+
+#gift span{
+  display:block;
+  font-size:clamp(12px, 3.5vw, 16px);
+  letter-spacing:1.5px;
+  margin-top:4px;
+}
+
+/* MESSAGE CARD */
+#msg{
+  display:none;
+  margin-top:14px;
+  background:rgba(0,0,0,0.45);
+  border:1px solid rgba(255,255,255,0.25);
+  border-radius:14px;
+  padding:14px 16px 26px;
+  max-width:90%;
+  position:relative;
+  box-shadow:
+    0 0 12px rgba(255,255,255,0.15),
+    inset 0 0 20px rgba(255,255,255,0.05);
+}
+
+/* SHAYARI */
+#gopi{
+  font-size:clamp(14px, 4vw, 18px);
+  font-family:'Segoe Script','Brush Script MT',cursive;
+  color:#ffffff;
+  text-shadow:0 0 3px #fff;
+  line-height:1.5;
+}
+
+/* AUTHOR INSIDE CARD */
+#author{
+  position:absolute;
+  right:10px;
+  bottom:6px;
+  font-size:8px;
+  opacity:.7;
+}
+
+/* GLOW PARTICLES */
+.glow{
+  position:absolute;
+  width:5px;height:5px;
+  background:white;
+  border-radius:50%;
+  box-shadow:0 0 8px white;
+  animation:floatGlow linear infinite;
+}
+@keyframes floatGlow{
+  from{transform:translateY(0);opacity:0}
+  50%{opacity:1}
+  to{transform:translateY(-200px);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<div class="magic-border" id="border"></div>
+
+<div id="start">
+  <h2>🎄 A Special Christmas 🎄</h2><br>
+  <button onclick="start()">Tap to Start</button>
+</div>
+
+<div class="center">
+
+  <div id="title">
+    <div class="title-line"></div>
+    🎄 Happy Christmas Day 🎄<br>
+    ❤️ My Dear frends ❤️
+    <div class="title-line"></div>
+  </div>
+
+  <div id="count">5</div>
+  <div id="gift">🎁 <span>OPEN GIFT</span></div>
+  <div id="tree">🎄</div>
+
+  <div id="msg">
+    <div id="gopi">
+      🌲 cake ho, lights ho, hasi ho saath 🎂
+Christmas aaye full positive vibes ke saath ✨
+Dost ho aisa jo mood bana de,
+Bas phir kya chahiye zindagi se 🎄 ✨❤️
+    </div>
+    <div id="author">Dp. by Monu Kumar</div>
+  </div>
+
+</div>
+
+<script>
+const count=document.getElementById("count");
+const gift=document.getElementById("gift");
+const tree=document.getElementById("tree");
+const title=document.getElementById("title");
+const msg=document.getElementById("msg");
+const border=document.getElementById("border");
+
+let c=5;
+
+function start(){
+  document.getElementById("start").style.display="none";
+  const timer=setInterval(()=>{
+    c--;
+    if(c>0){
+      count.innerText=c;
+    }else{
+      clearInterval(timer);
+      count.style.display="none";
+      gift.style.display="block";
+    }
+  },1000);
+}
+
+/* VERY LIGHT SNOW */
+setInterval(()=>{
+  const s=document.createElement("div");
+  s.className="snow";
+  s.style.left=Math.random()*100+"vw";
+  s.style.animationDuration=5+Math.random()*5+"s";
+  document.body.appendChild(s);
+},1200);
+
+/* OPEN GIFT */
+gift.onclick=()=>{
+  gift.style.display="none";
+  document.body.classList.add("magic-on");
+  border.style.display="block";
+
+  title.style.display="block";
+  tree.style.display="block";
+  msg.style.display="block";
+
+  for(let i=0;i<25;i++){
+    const g=document.createElement("div");
+    g.className="glow";
+    g.style.left=Math.random()*100+"vw";
+    g.style.bottom="0";
+    g.style.animationDuration=5+Math.random()*4+"s";
+    document.body.appendChild(g);
+  }
+};
+</script>
+
+</body>
+</html>
